@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="/">
-  <title>命運好好玩 下載 | 絡客思行銷科技</title>
-  <meta name="description" content="命運好好玩：求籤、擲筊、每日一籤。解籤由命運好好玩編輯部撰寫，僅供參考與娛樂。">
-  <meta property="og:title" content="命運好好玩 下載 | 絡客思行銷科技">
-  <meta property="og:description" content="命運好好玩：求籤、擲筊、每日一籤。解籤由命運好好玩編輯部撰寫，僅供參考與娛樂。">
+  <title>求靈籤－命運好好玩 下載 | 絡客思行銷科技</title>
+  <meta name="description" content="求靈籤－命運好好玩：求籤、擲筊、每日一籤。解籤由命運好好玩編輯部撰寫，僅供參考與娛樂。">
+  <meta property="og:title" content="求靈籤－命運好好玩 下載 | 絡客思行銷科技">
+  <meta property="og:description" content="求靈籤－命運好好玩：求籤、擲筊、每日一籤。解籤由命運好好玩編輯部撰寫，僅供參考與娛樂。">
   <meta property="og:image" content="https://iflocus.com/images/og-image-v2.jpg">
   <meta property="og:url" content="https://iflocus.com/mingyun/">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <script src="js/components.min.js"></script>
 
 <div class="page-hero" style="padding:100px 24px 60px">
-  <h1>命運好好玩</h1>
+  <h1>求靈籤－命運好好玩</h1>
   <p>求籤、擲筊、每日一籤</p>
 </div>
 
@@ -29,6 +29,7 @@
       <p style="color:var(--text-light);font-size:16px;line-height:1.8;margin-bottom:32px">求籤、擲筊、每日一籤。解籤由命運好好玩編輯部撰寫，僅供參考與娛樂。</p>
       <p style="margin-bottom:16px"><a id="appstore-link" class="btn btn-primary" href="https://apps.apple.com/tw/app/id524342123">在 App Store 下載（iPhone）</a></p>
       <p style="margin-bottom:32px"><a id="play-link" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.iflocus.qiulingqian">在 Google Play 下載（安卓）</a></p>
+      <p style="color:var(--text-light);font-size:14px;margin-bottom:32px">安卓手機也可以在 Google Play 搜尋「求靈籤」，選「求靈籤－命運好好玩」。</p>
       <p style="color:var(--text-light);font-size:14px"><a href="privacy/mingyun/" style="color:var(--primary)">隱私權政策</a></p>
       <p style="color:var(--text-light);font-size:13px;margin-top:16px">絡客思行銷科技股份有限公司</p>
     </div>
@@ -37,11 +38,18 @@
 
 <script>
 (function () {
+  // 來源標記：/mingyun/?s=代號，只接受下列代號，其他一律記為 website；Android 才帶
+  var play = 'https://play.google.com/store/apps/details?id=com.iflocus.qiulingqian';
   try {
+    var medium = { railway: 'app', fb: 'social', ig: 'social', threads: 'social', line: 'social', friends: 'referral' };
+    var m = /[?&]s=([a-z]+)(?:&|$)/.exec(window.location.search);
+    var src = m && medium.hasOwnProperty(m[1]) ? m[1] : 'website';
+    play += '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=' + (medium[src] || 'web') + '&utm_campaign=mingyun_page');
+    document.getElementById('play-link').href = play;
     var ua = navigator.userAgent || '';
     var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (isIOS) { window.location.replace('https://apps.apple.com/tw/app/id524342123'); }
-    else if (/Android/i.test(ua)) { window.location.replace('https://play.google.com/store/apps/details?id=com.iflocus.qiulingqian'); }
+    else if (/Android/i.test(ua)) { window.location.replace(play); }
   } catch (e) { /* 失敗時頁面照常顯示按鈕 */ }
 })();
 </script>
