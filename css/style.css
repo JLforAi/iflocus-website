@@ -2205,3 +2205,11 @@ section > .section-inner > .flex-center > .btn-outline:hover,
     font-size: min(26px, 6.6vw);
   }
 }
+
+/* ===== 主選單加入「我們的 App 與社群」（2026-12-26）— 只附加，未改動既有規則 ===== */
+/* 平板寬度（769–1023px）多一項後選單放不下：只在這個區間縮小選單項目的間距與字級；手機（768px 以下）與一般電腦寬度不受影響 */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .nav-menu { gap: 0; }
+  .nav-menu > li > a { padding: 8px 6px; font-size: 13px; }
+  .nav-menu > li > a.nav-contact-btn { padding: 8px 12px !important; }
+}
