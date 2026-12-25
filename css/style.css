@@ -135,13 +135,13 @@ img { max-width: 100%; height: auto; display: block; }
   padding-left: 24px;
 }
 
-.nav-contact-btn {
+.nav-menu > li > a.nav-contact-btn {
   background: var(--primary);
   color: var(--white) !important;
   border-radius: 20px !important;
   padding: 8px 20px !important;
 }
-.nav-contact-btn:hover {
+.nav-menu > li > a.nav-contact-btn:hover {
   background: var(--primary-dark);
   color: var(--white) !important;
 }
@@ -1366,6 +1366,16 @@ section { padding: 80px 0; }
 
   .pricing-card.featured { transform: scale(1); }
 
+  /* keep-all 讓長中文句在手機不換行而被裁切，放不下時允許斷行 */
+  .page-hero.hero-scenic h1,
+  .page-hero.hero-scenic p {
+    overflow-wrap: anywhere;
+  }
+
+  .page-hero.hero-scenic.hero-integrated h1 {
+    font-size: 26px;
+  }
+
   .page-hero.hero-scenic {
     min-height: 360px;
     padding-left: 20px;
@@ -1986,6 +1996,13 @@ a.fb-video-cta-card {
   margin-top: 56px;
   margin-bottom: 16px;
   word-break: keep-all;
+}
+
+@media (max-width: 768px) {
+  .insight-article h1,
+  .insight-article h2 {
+    overflow-wrap: anywhere;
+  }
 }
 
 .insight-article p {

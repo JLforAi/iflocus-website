@@ -25,7 +25,11 @@
     /* 修正 site-header 重疊:停掉 bd-start-page 內 sticky nav, push 內容下移 */
     .bd-start-page { padding-top: 72px; }
     .bd-start-page > nav, .bd-start-page .bd-header { position: static !important; }
-    @media (max-width: 768px) { .bd-start-page { padding-top: 60px; } }
+    @media (max-width: 768px) {
+      .bd-start-page { padding-top: 60px; }
+      .bd-start-page .bd-steps { padding: 0 12px; }
+      .bd-start-page .bd-step { flex: 1 1 0; justify-content: center; padding: 16px 2px; font-size: 12px; gap: 4px; }
+    }
   </style>
 </head>
 <body>
