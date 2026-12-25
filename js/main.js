@@ -185,6 +185,10 @@ document.addEventListener('DOMContentLoaded', function () {
     })
       .then(function (res) {
         if (!res.ok) throw new Error('submit failed');
+        return res.json();
+      })
+      .then(function (json) {
+        if (!json || String(json.success) !== 'true') throw new Error('submit failed');
         // GA4 表單送出事件：只在伺服器確認成功後送，只帶表單名稱與頁面路徑，不帶任何填寫內容
         try {
           if (typeof window.gtag === 'function') {
