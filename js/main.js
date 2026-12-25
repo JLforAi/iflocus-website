@@ -168,6 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (cb && !cb.checked) return;
 
     const btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return; // 送出中或剛送出成功：重複點擊不再送出，也不重複記錄 GA 事件
     const original = btn.textContent;
     const payload = {};
     new FormData(form).forEach(function (value, key) { payload[key] = value; });
@@ -184,6 +185,19 @@ document.addEventListener('DOMContentLoaded', function () {
     })
       .then(function (res) {
         if (!res.ok) throw new Error('submit failed');
+        return res.json();
+      })
+      .then(function (json) {
+        if (!json || String(json.success) !== 'true') throw new Error('submit failed');
+        // GA4 表單送出事件：只在伺服器確認成功後送，只帶表單名稱與頁面路徑，不帶任何填寫內容
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', {
+              form_name: 'contact_us',
+              page_path: window.location.pathname
+            });
+          }
+        } catch (err) { /* GA 失敗不影響送出流程 */ }
         btn.textContent = '已送出，感謝您的來信！';
         btn.style.background = '#28a745';
         setTimeout(function () {
