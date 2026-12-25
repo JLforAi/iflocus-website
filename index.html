@@ -57,12 +57,50 @@
     .trust-line strong { color:var(--primary); font-size:18px; margin:0 4px; }
     /* counter animate */
     .stat-number.counter { transition:none; }
+    /* 首頁輪播橫幅（新增區塊；既有 hero 規則不動，只在輪播容器內覆寫位置） */
+    .home-banner { position:relative; isolation:isolate; margin-top:72px; display:grid; grid-template-columns:minmax(0,1fr); background:#061222; }
+    .home-banner > .home-banner-slide { grid-area:1 / 1; min-width:0; opacity:0; visibility:hidden; transition:opacity .6s ease, visibility 0s linear .6s; }
+    .home-banner > .home-banner-slide.is-active { opacity:1; visibility:visible; transition:opacity .6s ease; }
+    .home-banner > .page-hero.hero-scenic.hero-home { margin-top:0; }
+    .home-banner-promo { display:flex; align-items:center; justify-content:space-between; gap:40px; padding:clamp(56px,7vw,96px) clamp(24px,7.5vw,104px); color:#fff; text-decoration:none; }
+    .home-banner-apps { background:radial-gradient(circle at 78% 40%, rgba(0,142,204,0.30), transparent 42%), linear-gradient(120deg,#061222 0%,#0a2a50 60%,#0f3a6e 100%); }
+    .home-banner-news { background:radial-gradient(circle at 80% 30%, rgba(216,48,58,0.26), transparent 40%), linear-gradient(120deg,#061222 0%,#0a2a50 55%,#004a99 100%); }
+    .home-banner-copy { max-width:600px; }
+    .home-banner-tag { display:inline-block; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); color:rgba(255,255,255,0.94); padding:7px 15px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:24px; }
+    .home-banner-promo h2 { font-size:clamp(32px,4.2vw,52px); line-height:1.22; font-weight:700; color:#fff; margin:0; }
+    .home-banner-lead { font-size:clamp(16px,1.35vw,19px); line-height:1.85; color:rgba(255,255,255,0.88); margin:20px 0 0; }
+    .home-banner-promo .btn { margin-top:32px; min-width:168px; text-align:center; }
+    .home-banner-icons { display:flex; gap:28px; flex-shrink:0; }
+    .home-banner-icons figure { margin:0; width:168px; padding:24px 12px 18px; border-radius:22px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); text-align:center; }
+    .home-banner-icons img { width:96px; height:96px; object-fit:contain; margin:0 auto 14px; display:block; }
+    .home-banner-icons figcaption { font-size:15px; font-weight:700; color:#fff; line-height:1.4; }
+    .home-banner-nav { grid-area:2 / 1; display:flex; align-items:center; justify-content:center; gap:8px; height:64px; box-sizing:border-box; padding:10px 12px 14px; background:#061222; }
+    .home-banner-tab, .home-banner-toggle { position:relative; overflow:hidden; height:40px; line-height:1; padding:8px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.28); background:transparent; color:rgba(255,255,255,0.78); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+    .home-banner-tab.is-active { background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.6); }
+    .home-banner-tab::after { content:""; position:absolute; left:0; bottom:0; height:3px; width:0; background:#fff; }
+    .home-banner.is-playing .home-banner-tab.is-active::after { animation:homeBannerProgress 6s linear forwards; }
+    @keyframes homeBannerProgress { from { width:0; } to { width:100%; } }
+    .home-banner-toggle { min-width:40px; padding:8px 12px; }
+    @media (max-width:768px){
+      .home-banner-promo { flex-direction:column-reverse; align-items:flex-start; justify-content:center; gap:28px; padding:56px 20px 48px; }
+      .home-banner-promo h2 { font-size:clamp(28px,8.4vw,38px); }
+      .home-banner-lead { font-size:15px; margin-top:14px; }
+      .home-banner-promo .btn { margin-top:24px; }
+      .home-banner-icons { gap:14px; }
+      .home-banner-icons figure { width:140px; padding:18px 8px 14px; }
+      .home-banner-icons img { width:72px; height:72px; }
+      .home-banner-icons figcaption { font-size:13px; }
+      .home-banner-tab { padding:8px 12px; font-size:13px; }
+    }
+    @media (prefers-reduced-motion:reduce){ .home-banner > .home-banner-slide, .home-banner > .home-banner-slide.is-active { transition:none; } }
   </style>
 </head>
 <body>
 <script src="js/components.min.js"></script>
 
-<div class="page-hero hero-scenic hero-home home-image-hero">
+<!-- 首頁輪播橫幅：每一張是一個 home-banner-slide；換內容的方法見 docs/home-banner.md -->
+<div class="home-banner" id="homeBanner" role="region" aria-roledescription="輪播" aria-label="最新服務與消息">
+<div class="page-hero hero-scenic hero-home home-image-hero home-banner-slide is-active">
   <div class="home-hero-copy">
     <div class="tag">絡客思行銷科技 · Locus Marketing Technology</div>
     <h1>讓品牌被看見<br>也被真正相信</h1>
@@ -77,6 +115,33 @@
       <a href="contact_us.html" class="btn btn-secondary">預約諮詢</a>
     </div>
   </div>
+</div>
+<a class="home-banner-slide home-banner-promo home-banner-apps" href="our-apps.html">
+  <div class="home-banner-copy">
+    <div class="home-banner-tag">自家 App · 免費下載</div>
+    <h2>我們的 App 與社群</h2>
+    <p class="home-banner-lead">查車次、求支籤，也來脆上聊聊</p>
+    <span class="btn btn-primary">了解更多</span>
+  </div>
+  <div class="home-banner-icons">
+    <figure><img data-src="images/external/2022/12/image-2.png" alt="有軌時刻表 App 圖示" width="96" height="96"><figcaption>有軌時刻表</figcaption></figure>
+    <figure><img data-src="images/page-assets/app-mingyun-icon.png" alt="求靈籤－命運好好玩 App 圖示" width="96" height="96"><figcaption>求靈籤<br>命運好好玩</figcaption></figure>
+  </div>
+</a>
+<a class="home-banner-slide home-banner-promo home-banner-news" href="news.html">
+  <div class="home-banner-copy">
+    <div class="home-banner-tag">最新動態</div>
+    <h2>韓日夢想球員賽：兩國應援團多來自台灣球場</h2>
+    <p class="home-banner-lead">絡客思行銷科技近期發展與產業洞察</p>
+    <span class="btn btn-primary">查看更多動態</span>
+  </div>
+</a>
+<div class="home-banner-nav">
+  <button type="button" class="home-banner-tab is-active" aria-current="true">絡客思</button>
+  <button type="button" class="home-banner-tab">自家 App</button>
+  <button type="button" class="home-banner-tab">最新動態</button>
+  <button type="button" class="home-banner-toggle" aria-label="暫停輪播">❚❚</button>
+</div>
 </div>
 
 <!-- STATS SECTION -->
@@ -479,6 +544,57 @@
     });
   }, { threshold: 0.5 });
   counters.forEach(function(c){ io.observe(c); });
+})();
+</script>
+<script>
+// 首頁輪播橫幅：每 6 秒換一張；滑鼠移上、鍵盤操作、手指按住時暫停；自己點過或滑過就不再自動換
+(function(){
+  var root = document.getElementById('homeBanner');
+  if (!root) return;
+  var slides = root.querySelectorAll('.home-banner-slide');
+  var tabs = root.querySelectorAll('.home-banner-tab');
+  var toggle = root.querySelector('.home-banner-toggle');
+  var cur = 0, timer = null, hold = false, startX = 0, startY = 0;
+  var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    slides[cur].classList.remove('is-active');
+    tabs[cur].classList.remove('is-active');
+    tabs[cur].removeAttribute('aria-current');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('is-active');
+    tabs[cur].classList.add('is-active');
+    tabs[cur].setAttribute('aria-current', 'true');
+  }
+  function play(){
+    clearInterval(timer);
+    timer = (stopped || hold || document.hidden) ? null : setInterval(function(){ show(cur + 1); }, 6000);
+    root.classList.toggle('is-playing', !!timer);
+    toggle.textContent = stopped ? '▶' : '❚❚';
+    toggle.setAttribute('aria-label', stopped ? '播放輪播' : '暫停輪播');
+  }
+  function pick(n){ stopped = true; show(n); play(); }
+  Array.prototype.forEach.call(tabs, function(tab, i){
+    tab.addEventListener('click', function(){ pick(i); });
+  });
+  toggle.addEventListener('click', function(){ stopped = !stopped; play(); });
+  root.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') { hold = true; play(); } });
+  root.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') { hold = false; play(); } });
+  root.addEventListener('focusin', function(){ hold = true; play(); });
+  root.addEventListener('focusout', function(){ hold = false; play(); });
+  root.addEventListener('touchstart', function(e){
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; hold = true; play();
+  }, { passive: true });
+  root.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+    hold = false;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pick(cur + (dx < 0 ? 1 : -1)); else play();
+  }, { passive: true });
+  document.addEventListener('visibilitychange', play);
+  // 第二張以後的圖等整頁載完才抓，不跟第一張大圖搶頻寬
+  window.addEventListener('load', function(){
+    Array.prototype.forEach.call(root.querySelectorAll('img[data-src]'), function(img){ img.src = img.getAttribute('data-src'); });
+  });
+  play();
 })();
 </script>
 <script src="js/main.js"></script>
