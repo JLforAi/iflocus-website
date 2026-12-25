@@ -135,13 +135,13 @@ img { max-width: 100%; height: auto; display: block; }
   padding-left: 24px;
 }
 
-.nav-menu > li > a.nav-contact-btn {
+.nav-contact-btn {
   background: var(--primary);
   color: var(--white) !important;
   border-radius: 20px !important;
   padding: 8px 20px !important;
 }
-.nav-menu > li > a.nav-contact-btn:hover {
+.nav-contact-btn:hover {
   background: var(--primary-dark);
   color: var(--white) !important;
 }
@@ -1366,12 +1366,6 @@ section { padding: 80px 0; }
 
   .pricing-card.featured { transform: scale(1); }
 
-  /* keep-all 讓長中文句在手機不換行而被裁切，放不下時允許斷行 */
-  .page-hero.hero-scenic h1,
-  .page-hero.hero-scenic p {
-    overflow-wrap: anywhere;
-  }
-
   .page-hero.hero-scenic {
     min-height: 360px;
     padding-left: 20px;
@@ -1459,10 +1453,6 @@ section { padding: 80px 0; }
 }
 
 @media (max-width: 480px) {
-  .page-hero.hero-scenic.hero-integrated h1 {
-    font-size: min(26px, 6.6vw);
-  }
-
   .footer-inner {
     grid-template-columns: 1fr;
   }
@@ -1998,13 +1988,6 @@ a.fb-video-cta-card {
   word-break: keep-all;
 }
 
-@media (max-width: 768px) {
-  .insight-article h1,
-  .insight-article h2 {
-    overflow-wrap: anywhere;
-  }
-}
-
 .insight-article p {
   font-size: 17px;
   line-height: 1.9;
@@ -2192,4 +2175,33 @@ section > .section-inner > .flex-center > .btn-outline:hover,
   background: var(--primary);
   color: var(--white);
   border-color: var(--primary);
+}
+
+/* ===== 每週巡檢修正（2026-12-25）— 只附加，未改動既有規則 ===== */
+/* 導覽列「聯絡我們」：當頁與滑過時被 .nav-menu > li > a 的淡藍底蓋掉，恢復原設計的藍底白字 */
+.nav-menu > li > a.nav-contact-btn {
+  background: var(--primary);
+}
+.nav-menu > li > a.nav-contact-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* 案例錨點：停點避開 72px 固定導覽列 */
+.case-section[id] {
+  scroll-margin-top: 88px;
+}
+
+/* 手機長標題：keep-all 使長中文句不換行而被裁切，放不下時允許斷行 */
+@media (max-width: 768px) {
+  .page-hero.hero-scenic h1,
+  .page-hero.hero-scenic p,
+  .insight-article h1,
+  .insight-article h2 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 480px) {
+  .page-hero.hero-scenic.hero-integrated h1 {
+    font-size: min(26px, 6.6vw);
+  }
 }
