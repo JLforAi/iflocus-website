@@ -15,3 +15,11 @@
 ## 2026-10-28
 
 - FB 嵌入改為接近畫面才載入（corporate-training、iflocusOMO、sports-marketing 的 FB Reel）：頁面載入時不設 src，以 IntersectionObserver 在接近畫面時才載入（rootMargin：corporate-training、iflocusOMO 1200px；sports-marketing 3000px）。corporate-training 首屏不再下載 FB 影片。
+
+## 2026-12-25（PR 開立日；事件實際起算日＝本 PR 合併上線當天，合併時請把日期改成上線日）
+
+- 聯絡表單（contact_us.html，js/main.js）送出成功後送 GA4 事件 `generate_lead`，參數只有 `form_name`（固定 `contact_us`）與 `page_path`（送出當下的頁面路徑）；不帶姓名、電話、信箱、公司、需求內容。
+  - 只在 formsubmit 回應 `res.ok` 之後才送；送出失敗、網路中斷不送；送出中重複點擊不會再送出，也不會重複記錄。
+  - 頁面沒有 `gtag` 或 `gtag` 出錯時，不影響表單送出。
+  - 這天以前 GA4 沒有任何表單送出紀錄；「哪一頁帶來詢問」要從上線日起算，之前的詢問只能看信箱。
+  - 本 PR 不改 GA 後台設定；要在報表當成「轉換」看，需另外在 GA 後台把 `generate_lead` 標為重要事件（Joseph 決定）。
