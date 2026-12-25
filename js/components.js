@@ -74,6 +74,7 @@ const FOOTER_HTML = `
         <li><a href="locus_ps.html">LocusPS 企業版</a></li>
         <li><a href="app_partners.html">加入APP聯播網</a></li>
         <li><a href="branddrop.html">BrandDrop</a></li>
+        <li><a href="our-apps.html">我們的 App 與社群</a></li>
       </ul>
     </div>
     <div class="footer-col">
