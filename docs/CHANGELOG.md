@@ -24,3 +24,11 @@
 ## 六個案例列表頁併進案例分享（以 PR 合併日為準）
 
 - case-product、case-promo、case-event、case-omo、case-member、case-survey 併進 `case-studies.html`，舊網址改為轉址頁（不載入 GA）。之後這六頁不再有瀏覽數，案例分享頁的瀏覽數不可直接與之前比較。
+
+## 2026-12-25 聯絡表單送出統計
+
+- 聯絡表單（contact_us.html，js/main.js）送出成功後送 GA4 事件 `generate_lead`，參數只有 `form_name`（固定 `contact_us`）與 `page_path`（送出當下的頁面路徑）；不帶姓名、電話、信箱、公司、需求內容。
+  - 只在 formsubmit 回覆 `success` 為 true 之後才送；送出失敗、網路中斷不送；送出中重複點擊不會再送出，也不會重複記錄。
+  - 頁面沒有 `gtag` 或 `gtag` 出錯時，不影響表單送出。
+  - 這天以前 GA4 沒有任何表單送出紀錄；「哪一頁帶來詢問」要從上線日起算，之前的詢問只能看信箱。
+  - 本 PR 不改 GA 後台設定；要在報表當成「轉換」看，需另外在 GA 後台把 `generate_lead` 標為重要事件（Joseph 決定）。
