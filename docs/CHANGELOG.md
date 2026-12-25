@@ -15,3 +15,8 @@
 ## 2026-10-28
 
 - FB 嵌入改為接近畫面才載入（corporate-training、iflocusOMO、sports-marketing 的 FB Reel）：頁面載入時不設 src，以 IntersectionObserver 在接近畫面時才載入（rootMargin：corporate-training、iflocusOMO 1200px；sports-marketing 3000px）。corporate-training 首屏不再下載 FB 影片。
+
+## BrandDrop 移出主選單、申請表單改為直接寄出（以 PR 合併日為準）
+
+- 主選單與首頁不再放 BrandDrop，頁面、網址、頁尾連結保留。之後 BrandDrop 頁的瀏覽數不可直接與之前比較。
+- `branddrop-start.html` 送出後由 formsubmit 寄到 sales@iflocus.com，伺服器確認收到才顯示「收到了」，並送 GA4 事件 `generate_lead`（`form_name: branddrop`，不帶填寫內容）。

@@ -210,8 +210,8 @@ class=bd-plan-desc>代理商 / 品牌授權 · 客製報價</div></div></div><di
 class=bd-plan-price style=color:var(--black);>聯絡</p><div
 class=bd-plan-period>洽談</div></div></div></div><div
 class=bd-field style=margin-top:24px;><label>補充說明（選填）</label><textarea id=f-note placeholder=還有什麼想讓我們知道的？截止日期、特殊需求...></textarea></div><p>  <button
-class=bd-btn-submit onclick=submitForm()>&#x2728; 送出需求，開始製作</button></p><div
-class=bd-submit-note>送出後我們將在 1 個工作天內與您聯繫確認細節<br>您的資料僅用於服務聯絡，不做其他用途</div></div><div
+class=bd-btn-submit id=bd-submit onclick=submitForm()>&#x2728; 送出需求，開始製作</button></p><div
+class=bd-submit-note id=bd-submit-note>送出後我們將在 1 個工作天內與您聯繫確認細節<br>您的資料僅用於服務聯絡，不做其他用途</div></div><div
 class=bd-success id=s-success><div
 class=bd-success-icon>&#x1f389;</div><h2 class="bd-success-title">收到了！</h2><p
 class=bd-success-sub>感謝你選擇 BrandDrop。我們已收到你的需求，將在 <strong>1 個工作天內</strong>透過 Email 與你聯繫。</p><div
@@ -296,42 +296,49 @@ function submitForm(){
     '企業授權合作':'代理商/品牌授權，客製報價'
   };
 
-  var subject=encodeURIComponent('【BrandDrop 新諮詢】'+company+' - '+product);
-  var body=encodeURIComponent(
-    '您好，我想申請 BrandDrop 品牌頁面服務。\n\n'+
-    '=== 聯絡資訊 ===\n'+
-    '姓名：'+name+'\n'+
-    '品牌／公司：'+company+'\n'+
-    '聯絡 Email：'+email+'\n'+
-    '電話／Line ID：'+phone+'\n\n'+
-    '=== 品牌資訊 ===\n'+
-    '產品／服務：'+product+'\n'+
-    '產業類別：'+industry+'\n'+
-    '產品描述：'+brief+'\n'+
-    '目標客群：'+audience+'\n\n'+
-    '=== 頁面設定 ===\n'+
-    '選擇版型：'+selStyle+'\n'+
-    '文案口吻：'+tone+'\n'+
-    '購買連結：'+buy+'\n'+
-    'FB Messenger：'+msg+'\n'+
-    'Instagram：'+ig+'\n\n'+
-    '=== 選擇方案 ===\n'+
-    '方案：'+selPlan+'\n'+
-    '內容：'+(planDesc[selPlan]||selPlan)+'\n\n'+
-    '=== 補充說明 ===\n'+
-    note+'\n\n'+
-    '---\n'+
-    '此信由 BrandDrop 填單頁自動生成\n'+
-    'branddrop-start.html'
-  );
+  var btn=document.getElementById('bd-submit');
+  btn.disabled=true;
+  btn.textContent='傳送中…';
 
-  document.getElementById('r-company').textContent=company;
-  document.getElementById('r-product').textContent=product;
-  document.getElementById('r-plan').textContent=selPlan;
-  document.getElementById('s4').classList.remove('active');
-  document.getElementById('s-success').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-  window.location.href='mailto:sales@iflocus.com?subject='+subject+'&body='+body;
+  fetch('https://formsubmit.co/ajax/sales@iflocus.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      _subject:'【BrandDrop 新諮詢】'+company+' - '+product,
+      '姓名':name,
+      '品牌／公司':company,
+      email:email,
+      '電話／Line ID':phone,
+      '產品／服務':product,
+      '產業類別':industry,
+      '產品描述':brief,
+      '目標客群':audience,
+      '選擇版型':selStyle,
+      '文案口吻':tone,
+      '購買連結':buy,
+      'FB Messenger':msg,
+      'Instagram':ig,
+      '方案':selPlan,
+      '方案內容':planDesc[selPlan]||selPlan,
+      '補充說明':note
+    })
+  }).then(function(res){return res.json();}).then(function(json){
+    if(!json||String(json.success)!=='true')throw new Error('formsubmit');
+    // GA4：伺服器確認收到後才記錄，不帶任何填寫內容
+    try{
+      if(typeof window.gtag==='function')window.gtag('event','generate_lead',{form_name:'branddrop',page_path:window.location.pathname});
+    }catch(err){}
+    document.getElementById('r-company').textContent=company;
+    document.getElementById('r-product').textContent=product;
+    document.getElementById('r-plan').textContent=selPlan;
+    document.getElementById('s4').classList.remove('active');
+    document.getElementById('s-success').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }).catch(function(){
+    btn.disabled=false;
+    btn.textContent='送出失敗，請再按一次';
+    document.getElementById('bd-submit-note').textContent='您填的內容還在。若仍無法送出，請直接來信 sales@iflocus.com';
+  });
 }
 </script>
 <script src="js/main.js"></script>
