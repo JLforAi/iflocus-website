@@ -1372,10 +1372,6 @@ section { padding: 80px 0; }
     overflow-wrap: anywhere;
   }
 
-  .page-hero.hero-scenic.hero-integrated h1 {
-    font-size: 26px;
-  }
-
   .page-hero.hero-scenic {
     min-height: 360px;
     padding-left: 20px;
@@ -1463,6 +1459,10 @@ section { padding: 80px 0; }
 }
 
 @media (max-width: 480px) {
+  .page-hero.hero-scenic.hero-integrated h1 {
+    font-size: min(26px, 6.6vw);
+  }
+
   .footer-inner {
     grid-template-columns: 1fr;
   }
