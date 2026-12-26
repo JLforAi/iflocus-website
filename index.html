@@ -118,7 +118,7 @@
 </div>
 <a class="home-banner-slide home-banner-promo home-banner-apps" href="our-apps.html">
   <div class="home-banner-copy">
-    <div class="home-banner-tag">自家 App · 免費下載</div>
+    <div class="home-banner-tag">自家 App</div>
     <h2>我們的 App 與社群</h2>
     <p class="home-banner-lead">查車次、求支籤，也來脆上聊聊</p>
     <span class="btn btn-primary">了解更多</span>
@@ -128,12 +128,12 @@
     <figure><img data-src="images/page-assets/app-mingyun-icon.png" alt="求靈籤－命運好好玩 App 圖示" width="96" height="96"><figcaption>求靈籤<br>命運好好玩</figcaption></figure>
   </div>
 </a>
-<a class="home-banner-slide home-banner-promo home-banner-news" href="news.html">
+<a class="home-banner-slide home-banner-promo home-banner-news" href="https://www.facebook.com/1565912975336914/posts/1626183595976518" target="_blank" rel="noopener noreferrer">
   <div class="home-banner-copy">
     <div class="home-banner-tag">最新動態</div>
     <h2>韓日夢想球員賽：兩國應援團多來自台灣球場</h2>
     <p class="home-banner-lead">絡客思行銷科技近期發展與產業洞察</p>
-    <span class="btn btn-primary">查看更多動態</span>
+    <span class="btn btn-primary">前往 LOCUS 粉絲團 →</span>
   </div>
 </a>
 <div class="home-banner-nav">
@@ -554,7 +554,7 @@
   var slides = root.querySelectorAll('.home-banner-slide');
   var tabs = root.querySelectorAll('.home-banner-tab');
   var toggle = root.querySelector('.home-banner-toggle');
-  var cur = 0, timer = null, hold = false, startX = 0, startY = 0;
+  var cur = 0, timer = null, hover = false, focused = false, touching = false, startX = 0, startY = 0;
   var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(n){
     slides[cur].classList.remove('is-active');
@@ -567,7 +567,7 @@
   }
   function play(){
     clearInterval(timer);
-    timer = (stopped || hold || document.hidden) ? null : setInterval(function(){ show(cur + 1); }, 6000);
+    timer = (stopped || hover || focused || touching || document.hidden) ? null : setInterval(function(){ show(cur + 1); }, 6000);
     root.classList.toggle('is-playing', !!timer);
     toggle.textContent = stopped ? '▶' : '❚❚';
     toggle.setAttribute('aria-label', stopped ? '播放輪播' : '暫停輪播');
@@ -577,18 +577,25 @@
     tab.addEventListener('click', function(){ pick(i); });
   });
   toggle.addEventListener('click', function(){ stopped = !stopped; play(); });
-  root.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') { hold = true; play(); } });
-  root.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') { hold = false; play(); } });
-  root.addEventListener('focusin', function(){ hold = true; play(); });
-  root.addEventListener('focusout', function(){ hold = false; play(); });
+  // 滑鼠只有停在按鈕或切換列上才暫停（橫幅佔滿第一個畫面，整塊都暫停等於不會動）
+  root.addEventListener('pointerover', function(e){
+    if (e.pointerType !== 'mouse') return;
+    var over = !!e.target.closest('.btn, .home-banner-nav');
+    if (over !== hover) { hover = over; play(); }
+  });
+  root.addEventListener('pointerleave', function(){ hover = false; play(); });
+  // 鍵盤焦點在某一張裡面時暫停，免得正在操作的那張被換掉
+  root.addEventListener('focusin', function(e){ focused = !!e.target.closest('.home-banner-slide'); play(); });
+  root.addEventListener('focusout', function(){ focused = false; play(); });
   root.addEventListener('touchstart', function(e){
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY; hold = true; play();
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; touching = true; play();
   }, { passive: true });
   root.addEventListener('touchend', function(e){
     var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
-    hold = false;
+    touching = false;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pick(cur + (dx < 0 ? 1 : -1)); else play();
   }, { passive: true });
+  root.addEventListener('touchcancel', function(){ touching = false; play(); }, { passive: true });
   document.addEventListener('visibilitychange', play);
   // 第二張以後的圖等整頁載完才抓，不跟第一張大圖搶頻寬
   window.addEventListener('load', function(){
