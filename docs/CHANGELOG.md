@@ -21,6 +21,10 @@
 - 主選單與首頁不再放 BrandDrop，頁面、網址、頁尾連結保留。之後 BrandDrop 頁的瀏覽數不可直接與之前比較。
 - `branddrop-start.html` 送出後由 formsubmit 寄到 sales@iflocus.com，伺服器確認收到才顯示「收到了」，並送 GA4 事件 `generate_lead`（`form_name: branddrop`，不帶填寫內容）。
 
+## 「我們的 App 與社群」加進主選單（以 PR 合併日為準）
+
+- 主選單（電腦與手機）在「關於我們」後面新增「我們的 App 與社群」，連到 `our-apps.html`；頁尾入口保留。之後這頁的瀏覽數不可直接與之前比較。
+
 ## 六個案例列表頁併進案例分享（以 PR 合併日為準）
 
 - case-product、case-promo、case-event、case-omo、case-member、case-survey 併進 `case-studies.html`，舊網址改為轉址頁（不載入 GA）。之後這六頁不再有瀏覽數，案例分享頁的瀏覽數不可直接與之前比較。
