@@ -2213,3 +2213,13 @@ section > .section-inner > .flex-center > .btn-outline:hover,
   .nav-menu > li > a { padding: 8px 6px; font-size: 13px; }
   .nav-menu > li > a.nav-contact-btn { padding: 8px 12px !important; }
 }
+
+/* sports-marketing.html 流量轉變動畫海報：與動畫起始畫面同鏡頭（手機 4:5／桌機 16:9）；og:image 用 sports-traffic-demo-poster.jpg */
+.omo-demo-frame.sports-traffic-frame {
+  background-image: url("../images/sports-traffic-poster-mobile.webp");
+}
+@media (min-width: 769px) {
+  .omo-demo-frame.sports-traffic-frame {
+    background-image: url("../images/sports-traffic-poster-desktop.webp");
+  }
+}
