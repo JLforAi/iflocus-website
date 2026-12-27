@@ -2223,3 +2223,13 @@ section > .section-inner > .flex-center > .btn-outline:hover,
     background-image: url("../images/sports-traffic-poster-desktop.webp");
   }
 }
+
+/* ailocus.html 場域數據的價值動畫海報（手機 4:5／桌機 16:9）；og:image 用 ailocus-value-demo-poster.jpg */
+.omo-demo-frame.ailocus-value-frame {
+  background-image: url("../images/ailocus-value-poster-mobile.webp");
+}
+@media (min-width: 769px) {
+  .omo-demo-frame.ailocus-value-frame {
+    background-image: url("../images/ailocus-value-poster-desktop.webp");
+  }
+}
