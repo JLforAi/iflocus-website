@@ -353,7 +353,7 @@ function draw(t){
   else if(t<TL)s4(t);
   else{sum(t);const e=ss(END-.4,END,t);if(e){g.globalAlpha=e;box('#FDF1DD');g.globalAlpha=1;}}
   let s=3;while(s&&t<ST[s])s--;
-  const c=s+(t>TL);if(c!==cur){cur=c;$('cap').textContent=c>3?SUM:STEPS[s][1];btn.forEach((b,i)=>i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
+  const c=s+(t>TL);if(c!==cur){cur=c;$('cap').textContent=want?'畫面載入中…':c>3?SUM:STEPS[s][1];btn.forEach((b,i)=>i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
   btn.forEach((b,i)=>b.firstChild.style.setProperty('--p',cl((t-ST[i])/((ST[i+1]||END)-ST[i]))));}
 /* ---------- 控制 ---------- */
 const btn=STEPS.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i></i>'+s[0];b.onclick=()=>{$('cap').setAttribute('aria-live','polite');setTimeout(()=>$('cap').removeAttribute('aria-live'),1500);track('omo_demo_step_'+(i+1));go(i);};$('steps').append(b);return b;});
@@ -363,7 +363,9 @@ const STILL=[2.8,8.6,15,18.9,END-1];// 減少動態時，每一步只顯示這�
 const GO=[.55,5,10.7,16.9,0];
 let raf=0,shown=-1,T=.5,on=!reduce,last=0,vis=true,ready=false,all=false;
 const icon=()=>{play.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';play.setAttribute('aria-label',on?'暫停':'播放');};
-function go(i){if(on)T=GO[i];else{T=STILL[i];paint();still(i);}}
+let want=0;// 圖還沒載完就按步驟：先記住，載完直接跳過去
+function go(i){if(!all&&i){want=i;$('cap').textContent='畫面載入中…';return;}
+  want=0;cur=-1;if(on)T=GO[i];else{T=STILL[i];paint();still(i);}}
 const still=i=>{shown=i;cur=-1;$('cap').textContent=i>3?SUM:STEPS[i][1];btn.forEach((b,k)=>{k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.firstChild.style.setProperty('--p',k<=i?1:0);});};
 play.onclick=()=>{on=!on;track(on?'omo_demo_play':'omo_demo_pause');icon();last=performance.now();cancelAnimationFrame(raf);if(on&&shown>=0){T=GO[shown];shown=-1;}if(on)raf=requestAnimationFrame(tick);music();};icon();
 if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;music();},{threshold:.05}).observe($('stage'));
@@ -376,7 +378,7 @@ const start=()=>{ready=true;if(reduce&&shown<0){shown=4;T=STILL[4];}paint();
   try{if(parent!==window)parent.postMessage({source:'iflocus-demo',type:'ready'},location.origin);}catch(e){}};
 const bad=()=>{on=false;icon();$('err').style.display='grid';};
 const p1=Promise.all([...FIRST.map(load),font]).then(start);
-window.__ready=p1.then(()=>Promise.all(REST.map(n=>load(n).catch(()=>{})))).then(()=>{all=true;thumbs();paint();});window.__ready.catch(bad);
+window.__ready=p1.then(()=>Promise.all(REST.map(n=>load(n).catch(()=>{})))).then(()=>{all=true;thumbs();if(want)go(want);else paint();});window.__ready.catch(bad);
 STEPS[0]&&($('cap').textContent=STEPS[0][1]);
 if(on){last=performance.now();raf=requestAnimationFrame(tick);}
 window.__omo={draw:t=>{T=t;on=false;draw(t);},END,STILL,SND,sfx,CUES};
