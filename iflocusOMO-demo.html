@@ -105,20 +105,19 @@ const out=(a,b,x)=>1-Math.pow(1-cl((x-a)/(b-a)),3);
 const back=(a,b,x)=>{const u=cl((x-a)/(b-a)),c=1.3;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);};
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
 
-/* ---------- 音效：沿用原本那支動畫的合成音色與節拍，照新的時間軸排 ---------- */
+const KEY=1.122462; // 音效升兩個半音，和音樂同調（D 大調）
+/* ---------- 聲音：背景音樂是音檔，按了才載；推播、愛心等音效沿用原本那支動畫的合成音色，照時間軸排 ---------- */
 const SND={ctx:null,on:false,master:null,last:{}};
 function audioInit(){if(SND.ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  SND.ctx=new AC();SND.master=SND.ctx.createGain();SND.master.gain.value=0.55;const comp=SND.ctx.createDynamicsCompressor();SND.master.connect(comp);comp.connect(SND.ctx.destination);
+  SND.ctx=new AC();SND.master=SND.ctx.createGain();SND.master.gain.value=0.88;SND.master.connect(SND.ctx.destination);
   const len=SND.ctx.sampleRate;SND.noise=SND.ctx.createBuffer(1,len,SND.ctx.sampleRate);const d=SND.noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}
 function gate(k,ms){const n=performance.now();if(SND.last[k]&&n-SND.last[k]<ms)return false;SND.last[k]=n;return true;}
-function tone(f,dur,type,vol,when,to){const c=SND.ctx,t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+function tone(f,dur,type,vol,when,to){const c=SND.ctx,t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f*KEY,t);if(to)o.frequency.exponentialRampToValueAtTime(to*KEY,t+dur);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(SND.master);o.start(t);o.stop(t+dur+0.05);}
 function noise(dur,f,q,vol,when,to){const c=SND.ctx,t=c.currentTime+(when||0),s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();s.buffer=SND.noise;bp.type='bandpass';bp.frequency.setValueAtTime(f,t);if(to)bp.frequency.exponentialRampToValueAtTime(to,t+dur);bp.Q.value=q;
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(bp);bp.connect(g);g.connect(SND.master);s.start(t,Math.random()*0.5);s.stop(t+dur+0.05);}
 const sfx={
   chime(i){if(!SND.on)return;const n=[523.25,587.33,659.25,783.99,880][i%5];tone(n,0.9,'sine',0.22);tone(n*2,0.5,'triangle',0.05);},
-  kick(){if(!SND.on)return;tone(150,0.28,'sine',0.5,0,45);},
-  clap(){if(!SND.on)return;[0,0.012,0.024].forEach(w=>noise(0.12,1500,1.2,0.28,w));},
   ping(){if(!SND.on||!gate('ping',260))return;tone(880,0.5,'sine',0.05,0,1320);},
   push(){if(!SND.on||!gate('push',160))return;tone(1046.5,0.14,'sine',0.13);tone(1568,0.3,'sine',0.11,0.11);},
   pop(){if(!SND.on||!gate('pop',70))return;tone(900+Math.random()*500,0.12,'sine',0.07);},
@@ -127,7 +126,7 @@ const sfx={
   coin(){if(!SND.on||!gate('coin',110))return;tone(1318.5,0.12,'square',0.05);tone(1975.5,0.5,'sine',0.12,0.07);},
   swell(){if(!SND.on)return;tone(392,1.4,'triangle',0.08);tone(493.9,1.4,'triangle',0.06,0.12);tone(587.3,1.6,'triangle',0.06,0.24);}
 };
-const BPM=2.2,BEAT0=2.3,CUES=[
+const BPM=16/7,BEAT0=5/BPM,CUES=[
   // 女孩登場
   [.7,'chime',0],[1.05,'chime',1],[1.4,'chime',2],[1.75,'chime',3],[2.1,'chime',4],
   // 訊號送出，手機收到推播
@@ -138,12 +137,17 @@ const BPM=2.2,BEAT0=2.3,CUES=[
   [16.35,'whoosh'],[16.6,'swell'],[17.5,'coin'],[18.8,'pop'],[19.95,'coin'],[20.5,'pop'],[21.7,'coin'],
   // 四步連成一圈
   [23.3,'chime',0],[23.6,'chime',1],[24.3,'chime',2],[24.9,'chime',3],[25.6,'chime',4],[25.95,'swell']];
-for(let i=0,t;(t=BEAT0+i/BPM)<END-1;i++){const m=i%4;if(t<ST[3]){if(m<2)CUES.push([t,'kick']);if(m===2)CUES.push([t,'clap']);}else if(m===0)CUES.push([t,'kick']);}
 const cues=(a,b)=>{if(!SND.on)return;if(SND.ctx.state!=='running')SND.ctx.resume();CUES.forEach(c=>{if(c[0]>a&&c[0]<=b)sfx[c[1]](c[2]);});};
+// 音樂：28 秒一輪，和畫面同一個時間點開始；暫停、關聲音、捲出畫面、切走分頁就停。音檔頭尾各多半秒，循環才接得順
+function music(){const want=SND.on&&on&&vis&&!document.hidden&&!!SND.buf,c=SND.ctx;if(want===!!SND.src)return;
+  if(!want){const {n,g}=SND.src;SND.src=null;g.gain.setTargetAtTime(0,c.currentTime,.03);n.stop(c.currentTime+.2);return;}
+  const n=c.createBufferSource(),g=c.createGain();n.buffer=SND.buf;n.loop=true;n.loopStart=.25;n.loopEnd=END+.25;g.gain.setValueAtTime(0,c.currentTime);g.gain.setTargetAtTime(.63,c.currentTime,.03);n.connect(g);g.connect(c.destination);n.start(0,.25+(T+.25)%END);SND.src={n,g};}
+const loadMusic=()=>{if(SND.req)return;SND.req=true;fetch('/audio/omo-cheer.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,no)=>SND.ctx.decodeAudioData(b,ok,no))).then(b=>{SND.buf=b;music();}).catch(()=>{SND.req=false;});};
+document.addEventListener('visibilitychange',music);
 const sndBtn=$('sound'),sndLabel=x=>{sndBtn.querySelector('i').textContent=x.slice(0,-2);sndBtn.setAttribute('aria-label',x);};
 sndBtn.onclick=()=>{audioInit();if(!SND.ctx){sndLabel('不支援音效');return;}
   if(SND.ctx.state!=='running')SND.ctx.resume();SND.on=!SND.on;sndBtn.setAttribute('aria-pressed',SND.on);sndLabel(SND.on?'關閉音效':'開啟音效');
-  if(SND.on){sfx.chime(2);track('omo_demo_sound_on');}};
+  if(SND.on){sfx.chime(2);loadMusic();track('omo_demo_sound_on');}music();};
 
 /* ---------- 圖片：先載第一步要用的，其餘在播放時補上 ---------- */
 const IM={},FIRST=['shop','girl-a','girl-b','girl-c','pom-l','pom-r'],
@@ -361,8 +365,8 @@ let raf=0,shown=-1,T=.5,on=!reduce,last=0,vis=true,ready=false,all=false;
 const icon=()=>{play.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';play.setAttribute('aria-label',on?'暫停':'播放');};
 function go(i){if(on)T=GO[i];else{T=STILL[i];paint();still(i);}}
 const still=i=>{shown=i;cur=-1;$('cap').textContent=i>3?SUM:STEPS[i][1];btn.forEach((b,k)=>{k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.firstChild.style.setProperty('--p',k<=i?1:0);});};
-play.onclick=()=>{on=!on;track(on?'omo_demo_play':'omo_demo_pause');icon();last=performance.now();cancelAnimationFrame(raf);if(on&&shown>=0){T=GO[shown];shown=-1;}if(on)raf=requestAnimationFrame(tick);};icon();
-if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;},{threshold:.05}).observe($('stage'));
+play.onclick=()=>{on=!on;track(on?'omo_demo_play':'omo_demo_pause');icon();last=performance.now();cancelAnimationFrame(raf);if(on&&shown>=0){T=GO[shown];shown=-1;}if(on)raf=requestAnimationFrame(tick);music();};icon();
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;music();},{threshold:.05}).observe($('stage'));
 function paint(){if(cv.width)draw(T);if(shown>=0&&!on)still(shown);}
 new ResizeObserver(()=>{const d=Math.min(window.devicePixelRatio||1,2),w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;cv.width=Math.round(w*d);cv.height=Math.round(h*d);if(ready)paint();}).observe($('stage'));
 function tick(now){if(!on)return;raf=requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden||!ready)return;const p=T;T+=dt;if(!all&&T>4)T=4;cues(p,T);if(T>=END)T=0;shown=-1;draw(T);}
