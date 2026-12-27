@@ -57,6 +57,28 @@
     .trust-line strong { color:var(--primary); font-size:18px; margin:0 4px; }
     /* counter animate */
     .stat-number.counter { transition:none; }
+    /* 首頁動畫小窗（新增區塊，既有規則不動） */
+    .home-clip { position:relative; border-radius:18px; overflow:hidden; background:#FDF4E6; box-shadow:0 18px 44px rgba(0,0,0,0.34); line-height:0; }
+    .home-clip a { display:block; }
+    .home-clip img { display:block; width:100%; height:auto; }
+    .home-clip video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .3s; }
+    .home-clip video.is-on { opacity:1; }
+    .home-clip a:focus-visible::after { content:""; position:absolute; inset:0; border:4px solid #0066CC; border-radius:18px; }
+    .home-clip-tag { position:absolute; left:10px; top:10px; padding:0 11px; border-radius:999px; background:rgba(20,16,8,0.72); color:#fff; font-size:12px; font-weight:700; line-height:28px; }
+    .home-clip-more { position:absolute; right:10px; bottom:10px; padding:0 12px; border-radius:999px; background:#0066CC; color:#fff; font-size:13px; font-weight:700; line-height:32px; }
+    .home-clip-toggle { position:absolute; right:4px; top:4px; width:44px; height:44px; border:0; padding:0; background:none; cursor:pointer; }
+    .home-clip-toggle::before { content:"❚❚"; display:block; width:30px; height:30px; margin:7px; border-radius:50%; background:rgba(20,16,8,0.6); color:#fff; font-size:11px; line-height:30px; text-align:center; }
+    .home-clip-toggle.is-paused::before { content:"▶"; }
+    .home-image-hero .home-hero-copy { position:static; }
+    .home-hero-copy .home-clip { position:absolute; z-index:1; left:50.5vw; top:50%; transform:translateY(-50%); width:min(42vw,600px); }
+    @media (min-width:769px) and (max-width:1320px) { .page-hero.hero-home .home-hero-lead, .home-hero-proof { max-width:38vw; } }
+    @media (max-width:768px) {
+      .home-hero-copy .home-clip { position:relative; left:auto; top:auto; transform:none; width:100%; margin-top:20px; }
+      .home-clip-more { font-size:12px; padding:0 10px; line-height:28px; }
+      .home-image-hero .home-hero-proof { display:none; }
+      .page-hero.hero-home .home-hero-lead { max-width:none; }
+      .page-hero.hero-scenic.hero-home { padding-top:24px; padding-bottom:22px; }
+    }
   </style>
 </head>
 <body>
@@ -67,6 +89,10 @@
     <div class="tag">絡客思行銷科技 · Locus Marketing Technology</div>
     <h1>讓品牌被看見<br>也被真正相信</h1>
     <p class="home-hero-lead">結合 iFLocus 影響力營銷與 AiLocus 位置數據，幫品牌找到真正有價值的受眾，從聲量、信任到轉換一次整合。</p>
+    <div class="home-clip">
+      <a href="iflocusOMO.html#omo-demo" aria-label="看門店應援完整動畫：啦啦隊到門店應援、活動推播到附近路人的手機、客人走進店裡消費"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 600'/%3E" data-src="images/home-omo-clip.webp" width="960" height="600" alt=""><video data-src="images/home-omo-clip.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="home-clip-tag">iFLocus OMO</span><span class="home-clip-more">完整動畫 ›</span></a>
+      <button type="button" class="home-clip-toggle" aria-label="播放動畫" hidden></button>
+    </div>
     <div class="home-hero-proof" aria-label="服務重點">
       <span><strong>Influence</strong> 影響力</span>
       <span><strong>Location</strong> 位置數據</span>
@@ -479,6 +505,27 @@
     });
   }, { threshold: 0.5 });
   counters.forEach(function(c){ io.observe(c); });
+})();
+</script>
+<script>
+// 首頁動畫小窗：整頁載完才抓影片；捲出畫面就停；系統設定減少動態時只放靜態圖
+(function(){
+  var box = document.querySelector('.home-clip');
+  if (!box) return;
+  var img = box.querySelector('img'), v = box.querySelector('video'), btn = box.querySelector('.home-clip-toggle');
+  var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+  function sync(){
+    if (!stopped && seen) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p) p.catch(function(){}); } else v.pause();
+    btn.classList.toggle('is-paused', stopped);
+    btn.setAttribute('aria-label', stopped ? '播放動畫' : '暫停動畫');
+  }
+  v.addEventListener('playing', function(){ v.classList.add('is-on'); });
+  btn.addEventListener('click', function(){ stopped = !stopped; sync(); });
+  box.querySelector('a').addEventListener('click', function(){ if (window.gtag) gtag('event', 'home_omo_clip_click'); });
+  window.addEventListener('load', function(){
+    img.src = img.getAttribute('data-src'); btn.hidden = false;
+    new IntersectionObserver(function(e){ seen = e[e.length - 1].isIntersecting; sync(); }, { threshold:0.3 }).observe(box);
+  });
 })();
 </script>
 <script src="js/main.js"></script>
