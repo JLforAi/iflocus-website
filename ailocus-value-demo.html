@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>場域數據的價值：找對人、選對時間、帶進門市｜AiLocus</title>
+<meta name="description" content="新品和活動都備好了，怎麼讓人走進門市？先找對人，活動前幾天先通知，當天再通知附近的人，點了通知帶去哪裡由品牌自己選。示意動畫。">
+<link rel="canonical" href="https://iflocus.com/ailocus-value-demo.html">
+<meta property="og:title" content="場域數據的價值：找對人、選對時間、帶進門市｜AiLocus">
+<meta property="og:description" content="新品和活動都備好了，怎麼讓人走進門市？先找對人，活動前幾天先通知，當天再通知附近的人，點了通知帶去哪裡由品牌自己選。示意動畫。">
+<meta property="og:image" content="https://iflocus.com/images/ailocus-value-demo-poster.jpg">
+<meta property="og:image:alt" content="AiLocus 場域數據的價值動畫：把對的人帶進你的門市">
+<meta property="og:url" content="https://iflocus.com/ailocus-value-demo.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="絡客思行銷科技">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="場域數據的價值：找對人、選對時間、帶進門市｜AiLocus">
+<meta name="twitter:description" content="新品和活動都備好了，怎麼讓人走進門市？先找對人，活動前幾天先通知，當天再通知附近的人，點了通知帶去哪裡由品牌自己選。示意動畫。">
+<meta name="twitter:image" content="https://iflocus.com/images/ailocus-value-demo-poster.jpg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EC2PDN71T6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+const isEmbed=new URLSearchParams(location.search).get('embed')==='1';
+gtag('config','G-EC2PDN71T6',{send_page_view:!isEmbed});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#7E3D8E;--on-brand:#fff;--ink:#2D1633;--sub:#67536e;--blue:#0066CC;--line:#e3d3e8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#F7F1F9;overflow:hidden;color:var(--ink);font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(#F7F1F9,#ECDBF0)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.note{position:absolute;right:10px;top:8px;font-size:12px;color:var(--sub);background:rgba(255,255,255,.82);padding:3px 9px;border-radius:999px}
+.back{position:absolute;left:12px;top:8px;padding:10px 14px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+body.embed .back{display:none}
+body.embed .note{top:6px}@media(min-width:760px){.note,body.embed .note{right:auto;left:12px}body:not(.embed) .note{top:58px}}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.dock{flex:none;background:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.in{max-width:900px;margin:0 auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#sound{flex:none;display:flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:700;line-height:1;border:0;border-radius:999px;padding:0 12px 0 9px;min-height:36px;background:#F1E4F5;color:var(--ink);cursor:pointer;white-space:nowrap}
+#sound svg{width:18px;height:18px;fill:currentColor}#sound .w{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.25}
+#sound[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}#sound[aria-pressed=true] .w{opacity:1}
+#cap{margin:0;font-size:18px;line-height:1.45;font-weight:900;min-height:1.45em}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:8px}
+.steps button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--sub);padding:0;min-height:44px;text-align:left;cursor:pointer}
+.steps button i{display:block;height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:7px}
+.steps button i::before{content:"";display:block;height:100%;width:100%;background:var(--brand);transform-origin:0 0;transform:scaleX(var(--p,0))}
+.steps button[aria-current=step]{color:var(--ink)}
+#play{width:44px;height:44px;border-radius:50%;background:var(--brand);display:grid;place-items:center;padding:0}
+#play svg{width:18px;height:18px;fill:var(--on-brand)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#err{position:absolute;inset:0;display:none;place-content:center;justify-items:center;padding:24px;text-align:center;background:#F7F1F9;font-weight:700}
+#err button{font:inherit;border:0;border-radius:999px;background:var(--brand);color:var(--on-brand);padding:12px 22px;min-height:44px}
+@media(max-width:600px){#cap{font-size:15px}#sound i{display:none}.steps{gap:6px}.steps button{font-size:13px;white-space:nowrap}.dock{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#sound i{font-style:normal}
+@media(max-width:379px){#cap{font-size:13px}.steps button{font-size:12px}}
+</style>
+</head>
+<body>
+<h1>場域數據的價值：找對人、選對時間、帶進門市</h1>
+<div id="stage">
+  <div class="note">示意動畫</div>
+  <a class="back" href="/ailocus.html" aria-label="返回 AiLocus 服務介紹">‹ 返回</a>
+  <div id="err"><p>圖片沒有載入成功</p><button type="button" onclick="location.reload()">重新載入</button></div>
+</div>
+<div class="dock"><div class="in">
+  <div class="row"><p id="cap"></p><button id="sound" type="button" aria-pressed="false" aria-label="開啟音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span><i>開啟</i>音效</span></button></div>
+  <div class="steps" id="steps"></div>
+</div></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const Q=new URLSearchParams(location.search),EMBED=Q.get('embed')==='1',$=i=>document.getElementById(i);
+if(EMBED)document.body.classList.add('embed');
+const track=n=>{try{if(window.gtag)gtag('event',n,{event_category:'ailocus_value_demo',embed:EMBED?'1':'0'});}catch(e){}};
+
+/* ---------- 時間軸：整支動畫是時間 t 的純函數，可任意跳到某一步 ---------- */
+const ST=[0,4,10,16,22,28],END=32;
+const STEPS=[
+  ['煩惱','發給所有人，很多人會直接滑掉'],
+  ['找對人','這就是 TA：看一群人，不看某一個人'],
+  ['前幾天','大家會先排好行程，當天說就太晚了'],
+  ['當天','這就是 LBS：依位置通知附近的人'],
+  ['去哪裡','前幾天和當天的通知，點了都適用'],
+  ['加選','另外的選項，不一定要選']];
+const PI=Math.PI,sin=Math.sin,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u;
+const ss=(a,b,x)=>{const u=cl((x-a)/(b-a));return u*u*(3-2*u);};
+const out=(a,b,x)=>1-Math.pow(1-cl((x-a)/(b-a)),3);
+const back=(a,b,x)=>{const u=cl((x-a)/(b-a)),c=1.3;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+
+const KEY=1.122462; // 音效升兩個半音，和音樂同調（D 大調）
+/* ---------- 聲音：背景音樂是音檔，按了才載；其他音效照時間軸即時合成 ---------- */
+const SND={ctx:null,on:false,master:null,last:{}};
+function audioInit(){if(SND.ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  SND.ctx=new AC();SND.master=SND.ctx.createGain();SND.master.gain.value=0.88;SND.master.connect(SND.ctx.destination);
+  const len=SND.ctx.sampleRate;SND.noise=SND.ctx.createBuffer(1,len,SND.ctx.sampleRate);const d=SND.noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}
+function gate(k,ms){const n=performance.now();if(SND.last[k]&&n-SND.last[k]<ms)return false;SND.last[k]=n;return true;}
+function tone(f,dur,type,vol,when,to){const c=SND.ctx,t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f*KEY,t);if(to)o.frequency.exponentialRampToValueAtTime(to*KEY,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(SND.master);o.start(t);o.stop(t+dur+0.05);}
+function noise(dur,f,q,vol,when,to){const c=SND.ctx,t=c.currentTime+(when||0),s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();s.buffer=SND.noise;bp.type='bandpass';bp.frequency.setValueAtTime(f,t);if(to)bp.frequency.exponentialRampToValueAtTime(to,t+dur);bp.Q.value=q;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(bp);bp.connect(g);g.connect(SND.master);s.start(t,Math.random()*0.5);s.stop(t+dur+0.05);}
+const sfx={
+  chime(i){if(!SND.on)return;const n=[523.25,587.33,659.25,783.99,880][i%5];tone(n,0.9,'sine',0.22);tone(n*2,0.5,'triangle',0.05);},
+  push(){if(!SND.on||!gate('push',160))return;tone(1046.5,0.14,'sine',0.13);tone(1568,0.3,'sine',0.11,0.11);},
+  pop(){if(!SND.on||!gate('pop',70))return;tone(900+Math.random()*500,0.12,'sine',0.07);},
+  whoosh(){if(!SND.on||!gate('wh',140))return;noise(0.45,500,2.5,0.08,0,3500);},
+  coin(){if(!SND.on||!gate('coin',110))return;tone(1318.5,0.12,'square',0.04);tone(1975.5,0.5,'sine',0.1,0.07);},
+  scan(){if(!SND.on)return;noise(1.1,700,3,0.05,0,4200);tone(392,1.1,'sine',0.05,0,784);},
+  swell(){if(!SND.on)return;tone(392,1.4,'triangle',0.08);tone(493.9,1.4,'triangle',0.06,0.12);tone(587.3,1.6,'triangle',0.06,0.24);}
+};
+const CUES=[[.4,'pop'],[.8,'pop'],[1.35,'push'],[1.8,'whoosh'],[1.9,'push'],[2.35,'whoosh'],[2.45,'push'],[2.9,'whoosh'],[3,'push'],[3.45,'whoosh'],
+  [4.3,'pop'],[5.05,'pop'],[5.8,'pop'],[7.1,'chime',0],[7.45,'chime',1],[7.8,'chime',2],
+  [10.95,'push'],[11.45,'pop'],[12.8,'pop'],[13.3,'pop'],[13.8,'pop'],[14.25,'chime',3],
+  [16.6,'push'],[17,'push'],[17.3,'push'],[18,'whoosh'],[20.4,'coin'],
+  [22.3,'pop'],[23.05,'pop'],[23.5,'chime',0],[23.8,'chime',1],[24.1,'chime',2],[24.4,'chime',3],[26.4,'swell'],
+  [28.2,'pop'],[28.4,'whoosh'],[29.2,'chime',4],[29.5,'swell']];
+const cues=(a,b)=>{if(!SND.on)return;if(SND.ctx.state!=='running')SND.ctx.resume();CUES.forEach(c=>{if(c[0]>a&&c[0]<=b)sfx[c[1]](c[2]);});};
+// 音樂：32 秒一輪，和畫面同一個時間點開始；暫停、關聲音、捲出畫面、切走分頁就停。音檔頭尾各多半秒，循環才接得順
+function music(){const want=SND.on&&on&&vis&&!document.hidden&&all&&!!SND.buf,c=SND.ctx;if(want===!!SND.src)return;
+  if(!want){const {n,g}=SND.src;SND.src=null;g.gain.setTargetAtTime(0,c.currentTime,.03);n.stop(c.currentTime+.2);return;}
+  const n=c.createBufferSource(),g=c.createGain();n.buffer=SND.buf;n.loop=true;n.loopStart=.25;n.loopEnd=END+.25;g.gain.setValueAtTime(0,c.currentTime);g.gain.setTargetAtTime(.63,c.currentTime,.03);n.connect(g);g.connect(c.destination);n.start(0,.25+(T+.25)%END);SND.src={n,g};}
+const loadMusic=()=>{if(SND.req)return;SND.req=true;fetch('/audio/value-demo.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,no)=>SND.ctx.decodeAudioData(b,ok,no))).then(b=>{SND.buf=b;music();}).catch(()=>{SND.req=false;});};
+document.addEventListener('visibilitychange',music);
+const sndBtn=$('sound'),sndLabel=x=>{sndBtn.querySelector('i').textContent=x.slice(0,-2);sndBtn.setAttribute('aria-label',x);};
+sndBtn.onclick=()=>{audioInit();if(!SND.ctx){sndLabel('不支援音效');return;}
+  if(SND.ctx.state!=='running')SND.ctx.resume();SND.on=!SND.on;sndBtn.setAttribute('aria-pressed',SND.on);sndLabel(SND.on?'關閉音效':'開啟音效');
+  if(SND.on){sfx.chime(2);loadMusic();track('ailocus_value_demo_sound_on');}music();};
+
+/* ---------- 圖片：先載第一步要用的，其餘在播放時補上 ---------- */
+const IM={},FIRST=['shop'],
+  REST=['phone','front-1','front-2','city','back-3','back-2','back-0','finger','girl-a','girl-b','girl-c','table','back-3b','back-2b'],NEED=['phone','finger','city','girl-a','girl-b','girl-c'];// 缺了就看不懂的，載不到要顯示重新載入
+const one=(n,q)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IM[n]=i;ok();};i.onerror=no;i.src='/images/'+({city:'value',finger:'traffic'}[n]||'omo')+'-demo/'+n+'.webp'+q;});
+const load=n=>one(n,'').catch(()=>new Promise(r=>setTimeout(r,800)).then(()=>one(n,'?r=1')));
+
+/* ---------- 畫布：座標以 1080×1300 為準，內容靠下置中，背景鋪滿 ---------- */
+const cv=document.createElement('canvas');$('stage').prepend(cv);
+let g=cv.getContext('2d'),vw=1080,vh=1300,S=1;
+const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+function view(ctx,W,H,s){g=ctx;S=s;vw=W/s;vh=H/s;g.setTransform(s,0,0,s,W/2-540*s,H-1300*s);}
+const X0=()=>540-vw/2,Y0=()=>1300-vh;
+const box=(c)=>{g.fillStyle=c;g.fillRect(X0()-2,Y0()-2,vw+4,vh+4);};
+const img=(n,x,y,w,h)=>{const i=IM[n];if(i)g.drawImage(i,x,y,w,h||w*i.height/i.width);};
+const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+const disc=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,PI*2);};
+const txt=(s,x,y,px,c,w=900,al='center')=>{g.font=w+' '+px+'px '+F;g.textAlign=al;g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y);};
+function ring(x,y,r,a,w,c='0,102,204',sy=1){if(a<=.004||r<=0)return;g.save();g.translate(x,y);g.scale(1,sy);g.strokeStyle=`rgba(${c},${a})`;g.lineWidth=w;disc(0,0,r);g.stroke();g.restore();}
+
+const shade=(x,y,w)=>{g.save();g.translate(x,y);g.scale(1,.2);const q=g.createRadialGradient(0,0,0,0,0,w);q.addColorStop(0,'rgba(84,52,26,.36)');q.addColorStop(1,'rgba(84,52,26,0)');g.fillStyle=q;disc(0,0,w);g.fill();g.restore();};
+function walker(n,x,y,h,t,ph){const i=IM[n];if(!i)return;const st=t*8.2+ph,j=IM[n+'b']&&sin(st)<0?IM[n+'b']:i,b=Math.abs(sin(st))*h*.013,w=h*i.width/i.height;shade(x,y-h*.012,w*.62);g.save();g.translate(x,y-b);g.rotate(sin(st)*.012);g.drawImage(j,-w/2,-h,w,h);g.restore();}
+
+/* ---------- 版面：上方（或左側）大標題，其餘是畫面 ---------- */
+const PUR='#7E3D8E',INK='#2D1633',ORG='#C2571F';
+const TT=[['新品和活動都備好了，','怎麼讓人走進來？'],['先找對人：','這三種人最可能想來'],['活動前幾天先通知，','他們才排得進行程'],['活動當天，再通知','剛好在附近的人'],['點了通知要帶去哪裡，','品牌自己選'],['想更熱鬧，可以再加選：','啦啦隊一日店長']];
+let R={x:0,y:0,w:0,h:0},HD={};
+function layout(){const px=cv.width/Math.max(1,cv.clientWidth)/S,pad=(EMBED?30:54)*px,X=X0(),Y=Y0();
+  if(vw>vh*1.45){const c=Math.min(vw*.4,1060);R={x:X+c,y:Y,w:vw-c,h:vh};HD={x:X,y:Y,w:c,h:vh,cx:X+c/2,cy:Y+vh/2,p:Math.min(100,(c-90)/11)};}
+  else{const ex=vh-1300,h=pad+232+.16*Math.max(0,ex);R={x:X,y:Y+h,w:vw,h:vh-h};HD={x:X,y:Y,w:vw,h,cx:540,cy:Y+pad+(h-pad)/2-4,p:Math.min(88,(vw-100)/11)};}}
+function head(i,u,o){const {cx,cy,p}=HD;[0,1].forEach(k=>{const e=out(.05+.12*k,.5+.12*k,u);g.globalAlpha=e*o;txt(TT[i][k],cx+(k?0:(/[，：]$/.test(TT[i][0])?p*.22:0)),cy+(k?.68:-.68)*p+26*(1-e),p,k?PUR:INK);});g.globalAlpha=1;}
+const clipR=(r,fn)=>{g.save();g.beginPath();g.rect(r.x,r.y,r.w,r.h);g.clip();fn();g.restore();};
+// 固定大小的內容放進畫面區，an=1 靠下
+function block(r,W,H,fn,an=.5,mx=1.45){const k=Math.min(r.w/W,r.h/H,mx);g.save();g.translate(r.x+r.w/2-W*k/2,r.y+(r.h-H*k)*an);g.scale(k,k);fn();g.restore();}
+function sky(r){const q=g.createLinearGradient(0,r.y,0,r.y+r.h);q.addColorStop(0,'#F3E8F6');q.addColorStop(.6,'#FBF6F4');q.addColorStop(1,'#FCEBD3');g.fillStyle=q;g.fillRect(r.x,r.y,r.w,r.h);}
+let SK=1;// 店面空間目前的放大倍率
+function shopR(r,z,fn){SK=Math.max(r.h/1118,r.w/1987)*z;const y=Math.min(92,1118-r.h/SK);g.save();g.translate(r.x+r.w/2,r.y);g.scale(SK,SK);g.translate(-540,-Math.max(0,y));img('shop',-453.6,0,1987.2,1118);g.font='900 92px '+F;[...'你的門市'].forEach((c,i)=>txt(c,555+(i-1.5)*122,184,92,'#7a4a16'));fn&&fn();g.restore();}
+function soft(c,b,y,fn){g.save();g.shadowColor=c;g.shadowBlur=b*S;g.shadowOffsetY=y*S;fn();g.restore();}
+const card=(x,y,w,h,r,c='#fff')=>soft('rgba(60,25,70,.26)',20,7,()=>{g.fillStyle=c;rr(x,y,w,h,r);g.fill();});
+function tag(s,x,y,px,e,bg,c='#fff'){if(e<=.01)return;g.save();g.translate(x,y);g.scale(e,e);g.font='900 '+px+'px '+F;const w=g.measureText(s).width+px*1.3;soft('rgba(60,25,70,.28)',14,5,()=>{g.fillStyle=bg;rr(-w/2,-px*.8,w,px*1.6,px*.45);g.fill();});txt(s,0,px*.05,px,c);g.restore();}
+// 推播卡：左上角為原點
+function note(x,y,w,a,b,px,edge){const h=px*2.35;card(x,y,w,h,26);if(edge){g.strokeStyle=PUR;g.lineWidth=7*edge;rr(x,y,w,h,26);g.stroke();}
+  if(b){txt(a,x+24,y+px*.62,px*.54,'#67536e',700,'left');txt(b,x+24,y+px*1.55,px,INK,900,'left');}}
+const mark=(x,y,s,e)=>{if(e<=.01)return;g.save();g.translate(x,y);g.scale(e,e);g.fillStyle=PUR;disc(0,0,s);g.fill();g.strokeStyle='#fff';g.lineWidth=s*.24;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(-s*.42,s*.02);g.lineTo(-s*.1,s*.36);g.lineTo(s*.46,-s*.34);g.stroke();g.restore();};
+/* ---------- 時間列：前幾天、當天 ---------- */
+const hex=(a,b,u)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),u)).toString(16).padStart(2,'0')).join('');
+const TLH=()=>132*Math.min(1.3,R.w/1080,R.h/900);
+function strip(t){const h=TLH(),e=out(10,10.4,t)*(t<28.42?1:0);if(e<=0)return;g.save();g.beginPath();g.rect(R.x,R.y-4,R.w*(1-ss(28,28.42,t)),h+8);g.clip();const k=h/132,w=Math.min(R.w-56*k,1240*k),x=R.x+R.w/2-w/2,bw=(w-16*k)/2;
+  const on=[1-ss(16,16.4,t)+ss(22,22.4,t),ss(16,16.4,t)];g.fillStyle='#fff';g.fillRect(R.x,R.y-2,R.w,h+2);
+  [['活動前幾天','通知對的人'],['活動當天','通知附近的人']].forEach(([a,b],i)=>{const u=cl(on[i]),X=x+i*(bw+16*k),bp=1+.04*sin(PI*cl((t-[10.2,16][i])/.6));g.save();g.translate(X+bw/2,R.y+h/2);g.scale(bp,bp);g.fillStyle=hex('#EFEAF1',PUR,u);rr(-bw/2,-52*k,bw,104*k,24*k);g.fill();const c=hex('#74667B','#ffffff',u);txt(a,0,-18*k,45*k,c);txt(b,0,28*k,34*k,c);g.restore();});g.restore();}
+const R2=()=>{const h=TLH();return {x:R.x,y:R.y+h,w:R.w,h:R.h-h};};
+/* ---------- 一：都備好了，訊息發給所有人卻被滑掉 ---------- */
+function s1(u,r){shopR(r,1+.05*ss(0,4.6,u),()=>{const d=Math.min(300,r.w/2/SK-165);
+  [['新品','上市',PUR,-1],['週六','活動',ORG,1]].forEach(([a,b,c,s],i)=>{const e=back(.35+.4*i,.8+.4*i,u);if(e<=.01)return;g.save();g.translate(540+s*d,640);g.rotate(s*.07);g.scale(e,e);soft('rgba(50,25,60,.4)',20,8,()=>{g.fillStyle='#fff';rr(-148,-134,296,268,26);g.fill();});g.fillStyle=c;rr(-138,-124,276,248,18);g.fill();txt(a,0,-52,92,'#fff');txt(b,0,56,92,'#fff');g.restore();});});
+  // 同一則訊息一張張跳出來，又被滑走
+  block(r,1080,950,()=>{for(let i=0;i<4;i++){const a=1.35+i*.55,e=back(a,a+.3,u),o=cl((u-a-.42)/.42),s=i%2?1:-1;if(e<=.01||o>=1)continue;g.save();g.globalAlpha=1-o*o;g.translate(540+s*760*o*o,800);g.rotate(s*.35*o);g.scale(e,e);note(-215,-74,430,'你的品牌','新品上市',64);g.restore();}},1);}
+/* ---------- 二：三種對的人 ---------- */
+const ROW=['喜歡這類產品','去過類似的地方','點過類似的廣告'];
+function s2(u,r){sky(r);block(r,1080,950,()=>{ROW.forEach((s,i)=>{const e=out(.25+.75*i,.75+.75*i,u),y=37+300*i,v=u-.25-.75*i;if(e<=0)return;g.save();g.globalAlpha=e;g.translate(260*(1-e),0);card(40,y,1000,276,34);
+  g.save();rr(40,y,1000,276,34);g.clip();g.fillStyle='#EFE3F3';g.fillRect(40,y,360,276);g.beginPath();g.rect(40,y,360,276);g.clip();
+  if(i===0){img('front-1',80,y+16+Math.abs(sin(v*3))*-6,235);img('front-2',216,y+10+Math.abs(sin(v*3+1.3))*-6,187);}
+  else if(i===1){const k=1+.05*ss(0,4,v);img('city',220-(790*.84)*k,y+138-(450*.84)*k,860*k);const p=cl(v/.6-.4);if(p>0){const b=back(.25,.7,v);g.save();g.translate(222,y+150);g.scale(b*1.15,b*1.15);soft('rgba(50,20,60,.4)',10,4,()=>{g.fillStyle=PUR;g.beginPath();g.arc(0,-62,34,PI*.82,PI*2.18);g.quadraticCurveTo(20,-28,0,0);g.quadraticCurveTo(-20,-28,-32,-48);g.fill();});g.fillStyle='#fff';disc(0,-62,14);g.fill();g.restore();}}
+  else{g.fillStyle=INK;rr(132,y-34,176,344,34);g.fill();g.fillStyle='#FBF6F4';rr(144,y-22,152,320,24);g.fill();const b=back(.3,.65,v),t=cl((v-.75)/.25)*(1-cl((v-1.1)/.3));g.save();g.translate(220,y+112);g.scale(b*(1-.05*t),b*(1-.05*t));g.fillStyle=PUR;rr(-62,-78,124,156,16);g.fill();g.fillStyle='#EBD9F1';rr(-48,-64,96,66,10);g.fill();g.fillStyle=ORG;rr(-48,28,96,34,12);g.fill();g.fillStyle='#fff';rr(-48,12,64,8,4);g.fill();g.restore();
+    const a=cl((v-1)/.6);if(a>0&&a<1){g.save();g.globalAlpha*=1-a;ring(236,y+158,20+46*a);g.restore();}const f=out(.45,.8,v);if(f>0)img('finger',196+90*(1-f),y+150+60*(1-f)-8*t,170);}
+  g.restore();txt(s,440,y+140,66,INK,900,'left');mark(976,y+138,36,back(3+.35*i,3.45+.35*i,u));g.restore();});});}
+/* ---------- 三：前幾天先收到，才排得進行程 ---------- */
+// 手機：圖裡螢幕的位置是固定比例
+let PH=0;// 袖口的硬邊淡出，寬畫面才不會看到切線
+function phone(x,y,h){if(!PH&&IM.phone){const i=IM.phone,W=i.width,H=i.height;PH=document.createElement('canvas');PH.width=W;PH.height=H;const c=PH.getContext('2d');c.drawImage(i,0,0);c.globalCompositeOperation='destination-out';let q=c.createLinearGradient(W*.76,0,W*.97,0);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'#000');c.fillStyle=q;c.fillRect(W*.7,H*.78,W*.3,H*.22);q=c.createLinearGradient(0,H*.88,0,H*.985);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'#000');c.fillStyle=q;c.fillRect(0,H*.8,W,H*.2);}
+  const w=h*1310/1380;const q=g.createLinearGradient(0,y,0,y+h);q.addColorStop(0,'#EFE7F3');q.addColorStop(1,'#CFC3D8');g.fillStyle=q;rr(x+w*.26,y+h*.141,w*.345,h*.695,h*.04);g.fill();if(PH)g.drawImage(PH,x,y,w,h);}
+function s3(u,r){sky(r);block(r,1080,818,()=>{
+  phone(452,-8+260*(1-out(.1,.7,u)),970);const e=back(.9,1.35,u),b=1+.04*Math.max(0,sin((u-1.3)*9))*(u<2?1:0);
+  if(e>.01){g.save();g.translate(835,262);g.scale(e*b,e*b);note(-215,-68,430,'你的品牌','週六有活動',58);g.restore();}
+  const c=out(.3,.8,u);g.save();g.globalAlpha=c;g.translate(-160*(1-c),0);card(36,40,560,640,34);g.save();rr(36,40,560,640,34);g.clip();
+  const day=u<2.3?0:cl((u-2.3)/1.5)*3;g.fillStyle='#F6ECF9';g.fillRect(36,460,560,220);
+  const by=day<3?40+140*day:460,bh=lerp(140,220,cl(day-2));if(u>1.3){g.globalAlpha=c*ss(1.3,1.6,u);g.fillStyle='#E9D6EF';g.fillRect(36,by,560,bh);g.globalAlpha=c;}
+  g.strokeStyle='#EADFEE';g.lineWidth=3;[180,320,460].forEach(y=>{g.beginPath();g.moveTo(36,y);g.lineTo(596,y);g.stroke();});
+  ['週三','週四','週五','週六'].forEach((s,i)=>txt(s,76,[112,252,392,572][i],58,Math.round(day)===i&&u>1.3?INK:'#8d8093',900,'left'));g.restore();
+  const m=back(1.4,1.8,u);if(m>.01){g.save();g.translate(236,112);g.scale(m,m);txt('收到訊息',0,0,58,PUR,900,'left');g.restore();}
+  const w=back(3.9,4.3,u);if(w>.01){g.save();g.translate(388,572);g.scale(w,w);txt('去門市',0,0,62,INK);g.restore();}
+  const l=ss(4.2,4.9,u);if(l>0){g.strokeStyle='#C2361F';g.lineWidth=11;g.lineCap='round';g.beginPath();g.ellipse(388,570,150,74,-.04,-2,-2+PI*2.08*l);g.stroke();}
+  g.restore();});}
+/* ---------- 四：當天，通知附近的人 ---------- */
+const DX=455,DY=414,DW=220,DH=454,DC=561;
+function door(t){const i=IM.shop;if(!i)return;const o=ss(16.7,17.5,t),q=1800/1987.2,sx=x=>(x+453.6)*q,sy=y=>y*q;if(o<=0)return;
+  g.save();g.beginPath();g.rect(DX,DY,DW,DH);g.clip();
+  g.drawImage(i,sx(473),sy(449),167*q,292*q,DX,DY,DW,DH*.86);
+  let l=g.createLinearGradient(0,DY+DH*.8,0,DY+DH);l.addColorStop(0,'#c98d4e');l.addColorStop(1,'#e8c08a');g.fillStyle=l;g.fillRect(DX,DY+DH*.8,DW,DH*.2);
+  l=g.createRadialGradient(DC,DY+130,10,DC,DY+190,330);l.addColorStop(0,'rgba(255,236,190,.55)');l.addColorStop(1,'rgba(255,214,140,.08)');g.fillStyle=l;g.fillRect(DX,DY,DW,DH);
+  l=g.createLinearGradient(DX,0,DX+30,0);l.addColorStop(0,'rgba(70,36,10,.45)');l.addColorStop(1,'rgba(70,36,10,0)');g.fillStyle=l;g.fillRect(DX,DY,30,DH);
+  const w=lerp(DW,46,o);g.drawImage(i,sx(DX),sy(DY),DW*q,DH*q,DX+DW-w,DY,w,DH);g.fillStyle=`rgba(70,36,10,${.28*o})`;g.fillRect(DX+DW-w,DY,w,DH);
+  g.restore();
+  // 店內暖光灑到門口
+  g.save();g.globalAlpha=.5*o;const f=g.createLinearGradient(0,868,0,1010);f.addColorStop(0,'rgba(255,226,160,.9)');f.addColorStop(1,'rgba(255,226,160,0)');g.fillStyle=f;g.beginPath();g.moveTo(DX,868);g.lineTo(DX+DW,868);g.lineTo(DX+DW+70,1010);g.lineTo(DX-70,1010);g.fill();g.restore();}
+
+
+const NEAR=[['back-3',205,.2,2.7,2.5],['back-0',600,.13,2.1,2.3],['back-2',835,.17,3.2,2.3]];
+function s4(u,r){shopR(r,1.02+.03*ss(0,6,u),()=>{const lim=r.w/2/SK-130;door(u+14.6);
+  for(let i=0;i<3;i++){const q=(u-.3)*.55+i/3;if(u>.3&&q>0)ring(561,925,90+620*(q%1),.85*(1-q%1)*(1-ss(4.6,5.4,u)),12,'126,61,142',.26);}
+  const L=NEAR.map((p,i)=>{const v=cl((u-p[3])/p[4]),d=p[2]*(1-v*1.08),x0=540+cl(p[1]-540,-lim,lim);return {n:p[0],x:lerp(DC,x0,cl(d/p[2])),y:872+900*Math.max(0,d)-(d<0?-d*300:0),a:d<0?cl(1+d/.016):1,v,i};});
+  L.sort((a,b)=>a.y-b.y).forEach(p=>{const h=395+(p.y-872)*.6;g.globalAlpha=p.a;walker(p.n,p.x,p.y,h,p.v>0&&p.v<1?u:0,p.v>0?p.i*2:1.6);g.globalAlpha=1;
+    // 每個人都收到同一則，第一個畫成看得清楚的訊息
+    const e=back(.7+.3*p.i,1.1+.3*p.i,u)*(1-ss(2+.35*p.i,2.3+.35*p.i,u));if(p.i&&e>.01){g.save();g.translate(p.x+(p.i<2?0:20),p.y-h-52);g.scale(e,e);soft('rgba(60,25,70,.3)',10,4,()=>{g.fillStyle='#fff';rr(-58,-38,116,76,24);g.fill();g.beginPath();g.moveTo(-16,34);g.lineTo(16,34);g.lineTo(0,58);g.fill();});g.fillStyle=PUR;rr(-36,-18,72,11,5);g.fill();rr(-36,4,48,11,5);g.fill();g.restore();}
+    if(!p.i){const b=back(.55,1,u)*(1-ss(2.5,2.8,u));if(b>.01){g.save();const X=p.x+h*.14,Y=p.y-h*.8;g.translate(X,Y);g.scale(b*1.1,b*1.1);const ox=-Math.min(180,(X-540+r.w/2/SK)/1.1-16);soft('rgba(60,25,70,.32)',18,6,()=>{g.fillStyle='#fff';rr(ox,-282,446,172,28);g.fill();g.beginPath();g.moveTo(-34,-114);g.lineTo(34,-114);g.lineTo(6,-4);g.fill();});txt('活動就在今天',ox+26,-220,64,INK,900,'left');txt('門市就在你前面',ox+26,-150,40,'#67536e',700,'left');g.restore();}}});});}
+/* ---------- 五：點了帶去哪裡，品牌自己選 ---------- */
+const TO=['品牌官網','折價券','LINE 官方帳號','官方粉絲團'];
+function icon5(i){g.strokeStyle=g.fillStyle='#fff';g.lineWidth=6;g.lineCap=g.lineJoin='round';const p=s=>g.stroke(new Path2D(s));
+  if(i===0)p('M-30-22H30V24H-30ZM-30-7H30M-20-15h.1M-9-15h.1');else if(i===1){p('M-34-20H34V-8a8 8 0 0 0 0 16V20H-34V8a8 8 0 0 0 0-16Z');g.setLineDash([5,9]);p('M8-16V18');g.setLineDash([]);}
+  else if(i===2){p('M0-28C-19-28-34-16-34-1c0 9 6 17 15 21l-3 13 15-10 7 .3c19 0 34-11 34-25S19-28 0-28Z');[-14,0,14].forEach(x=>{disc(x,-1,4.5);g.fill();});}
+  else{disc(0,-13,12);g.stroke();p('M-22 27c0-15 10-23 22-23s22 8 22 23M-28-18a9 9 0 0 0 0 18M28-18a9 9 0 0 1 0 18');}}
+function s5(u,r){sky(r);const bh=Math.min(126,r.h*.17)*Math.min(1.3,Math.max(1,r.w/1500)),be=out(4.3,4.8,u);
+  block({x:r.x,y:r.y,w:r.w,h:r.h-bh},1080,690,()=>{g.save();phone(-154,-76+160*(1-out(.05,.5,u)),945);g.restore();
+    const tap=u>1.05?Math.exp(-(u-1.05)*5)*sin(cl((u-1.05)/.25)*PI/2):0,Y=[30,186,342,498],pick=u<3?-1:Math.floor((u-3)/.62)%4;
+    Y.forEach((y,i)=>{const l=ss(1.3+.3*i,1.65+.3*i,u);if(l<=0)return;const A=[422,322],B=[498,y+69];g.save();g.beginPath();g.rect(380,0,(B[0]-380)*l+6,690);g.clip();g.strokeStyle=pick===i?ORG:PUR;g.lineWidth=pick===i?15:10;g.lineCap='round';g.beginPath();g.moveTo(330,A[1]);g.bezierCurveTo(440,A[1],400,B[1],B[0],B[1]);g.stroke();g.restore();});
+    const e=back(.25,.65,u);if(e>.01){g.save();g.translate(224,322);g.scale(e*(1-.06*tap),e*(1-.06*tap));note(-198,-68,396,'你的品牌','週六有活動',57,1);g.restore();}
+    if(u>1.05&&u<1.8)ring(253,372,20+130*(u-1.05),1-(u-1.05)/.75,10,'126,61,142');
+    const f=out(.55,1.05,u),fx=253+170*(1-f),fy=372+230*(1-f)-8*tap;if(f>0){g.globalAlpha=f*(1-ss(2.6,3,u));img('finger',fx-330*.16,fy-330*.085,330);g.globalAlpha=1;}
+    Y.forEach((y,i)=>{const e=back(1.5+.3*i,1.9+.3*i,u);if(e<=.01)return;const p=pick===i?1:0;g.save();g.translate(774,y+69);g.scale(e*(1+.035*p),e*(1+.035*p));card(-274,-69,548,138,30);if(p){g.strokeStyle=ORG;g.lineWidth=8;rr(-274,-69,548,138,30);g.stroke();}
+      g.fillStyle=p?ORG:PUR;rr(-254,-50,100,100,26);g.fill();g.save();g.translate(-204,0);icon5(i);g.restore();txt(TO[i],-128,3,54,INK,900,'left');g.restore();});});
+  if(be>0){g.fillStyle=PUR;g.fillRect(r.x,r.y+r.h-bh*be,r.w,bh+2);txt('找對人、選對時間、帶到對的地方',r.x+r.w/2,r.y+r.h-bh*be+bh/2+2,Math.min(62,bh*.5),'#fff');}}
+/* ---------- 六：加選，啦啦隊一日店長 ---------- */
+const CF=[...Array(46)].map((_,i)=>({x:rnd(),t:rnd()*2.4,s:9+rnd()*9,c:['#EB9520',PUR,'#D9577A','#1B9C8C','#F6C945'][i%5],p:rnd()*6}));
+function s6(u,r){shopR(r,1.04-.03*ss(0,4,u));
+  block(r,1080,950,()=>{[['a',115,420,415,.25],['c',575,395,440,.5],['b',320,432,403,.75]].forEach(([n,x,y,h,a],i)=>{const e=back(a,a+.6,u),hop=u>1.6?Math.abs(sin((u-1.6)*PI*1+i*.5))*-16:0;if(e<=0)return;const im=IM['girl-'+n];if(!im)return;g.save();g.beginPath();g.rect(-900,-900,2880,1700);g.clip();img('girl-'+n,x,y+hop+420*(1-e),h*im.width/im.height,h);g.restore();});
+    img('table',60,700,960);tag('一日店長',540,858,62,back(1.2,1.6,u),ORG);},1,1.4);
+  CF.forEach(c=>{const v=u-1.2-c.t;if(v<=0)return;g.save();g.translate(r.x+r.w*c.x+sin(v*3+c.p)*26,r.y-20+v*v*60+v*300);g.rotate(v*4+c.p);g.scale(1,Math.cos(v*6+c.p));g.fillStyle=c.c;g.fillRect(-c.s,-c.s*.6,c.s*2,c.s*1.2);g.restore();});
+  const k=Math.min(1.3,Math.max(1,r.w/1300));tag('＋ 加選',r.x+165*k,r.y+76*k,62*k,back(.1,.55,u),ORG);}
+/* ---------- 每一格：標題、畫面、換場 ---------- */
+let cur=-1;const SC=[s1,s2,s3,s4,s5,s6],strp=i=>i>1&&i<5;
+const scene=(i,u)=>{const r=strp(i)?R2():R;clipR(r,()=>SC[i](u,r));};
+function draw(t){
+  view(cv.getContext('2d'),cv.width,cv.height,Math.min(cv.width/1080,cv.height/1300));g.imageSmoothingQuality='high';g.globalAlpha=1;layout();
+  let s=5;while(s&&t<ST[s])s--;const u=t-ST[s],w=ss(0,.42,u);
+  box('#fff');
+  if(s&&w<1){scene(s-1,t-ST[s-1]);const x=R.x+R.w*(1-w);g.save();g.beginPath();g.rect(x,R.y-2,R.w,R.h+4);g.clip();scene(s,u);g.restore();g.fillStyle='#fff';const y=strp(s)&&strp(s-1)?R2().y:R.y;g.fillRect(x-7,y,14,R.y+R.h-y);}else scene(s,u);
+  strip(t);
+  if(s&&u<.16)head(s-1,9,1-u/.16);head(s,u,1);
+  const e=Math.max(ss(END-.3,END,t),s?0:1-ss(0,.3,u));if(e>0&&(s||e<1||T===t)){g.globalAlpha=e;g.fillStyle='#fff';g.fillRect(R.x-2,R.y-2,R.w+4,R.h+4);if(s)g.fillRect(HD.x-2,HD.y-2,HD.w+4,HD.h+4);g.globalAlpha=1;}
+  if(s!==cur){cur=s;say(s);btn.forEach((b,i)=>i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
+  btn.forEach((b,i)=>b.firstChild.style.setProperty('--p',cl((t-ST[i])/((ST[i+1]||END)-ST[i]))));}
+const say=i=>{if(want)$('cap').textContent='畫面載入中…';else $('cap').innerHTML='<span class="sr">'+TT[i].join('')+'。</span>'+STEPS[i][1];};
+/* ---------- 控制 ---------- */
+const btn=STEPS.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i></i>'+s[0];b.onclick=()=>{$('cap').setAttribute('aria-live','polite');setTimeout(()=>$('cap').removeAttribute('aria-live'),1500);track('ailocus_value_demo_step_'+(i+1));go(i);};$('steps').append(b);return b;});
+const play=document.createElement('button');play.type='button';play.id='play';$('steps').append(play);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STILL=[1.75,9,15.4,17.9,26.9,31];// 減少動態時，每一步只顯示這一格
+const GO=[.2,4.3,10.3,16.3,22.3,28.2];
+let raf=0,shown=-1,T=.5,on=!reduce,last=0,vis=true,ready=false,all=false;
+const icon=()=>{play.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';play.setAttribute('aria-label',on?'暫停':'播放');};
+let want=0;
+function go(i){if(!all&&i){want=i;$('cap').textContent='畫面載入中…';return;}
+  want=0;cur=-1;if(on)T=GO[i];else{T=STILL[i];paint();still(i);}
+  if(SND.src){SND.on=false;music();SND.on=true;music();}}// 音樂跟著跳到同一個時間點
+const still=i=>{shown=i;cur=-1;say(i);btn.forEach((b,k)=>{k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.firstChild.style.setProperty('--p',k<=i?1:0);});};
+play.onclick=()=>{on=!on;track(on?'ailocus_value_demo_play':'ailocus_value_demo_pause');icon();last=performance.now();cancelAnimationFrame(raf);if(on&&shown>=0){T=GO[shown];shown=-1;}if(on)raf=requestAnimationFrame(tick);music();};icon();
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;music();},{threshold:.05}).observe($('stage'));
+function paint(){if(cv.width)draw(T);if(shown>=0&&!on)still(shown);}
+new ResizeObserver(()=>{const d=Math.min(window.devicePixelRatio||1,2),w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;cv.width=Math.round(w*d);cv.height=Math.round(h*d);if(ready)paint();}).observe($('stage'));
+function tick(now){if(!on)return;raf=requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden||!ready)return;const p=T;T+=dt;if(!all&&T>3.7)T=3.7;cues(p,T);if(T>=END)T=0;shown=-1;draw(T);}
+const font=document.fonts?Promise.race([Promise.all([document.fonts.load('900 40px "Noto Sans TC"','、一三上中了五人今他以似你來們備價先入六再到券前剛加動去可告和品哪啦喜四團在地天好官對就己市帳帶幾店廣得怎息想才找折排收新方日時更最有歡活熱牌產畫當的知程種粉絲網能自號行裡要訊讓走載近這通週進過選都長門間附隊面類鬧麼點＋，：？LINEApp')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
+const start=()=>{ready=true;if(reduce&&shown<0){shown=0;T=STILL[0];}paint();
+  // 第一個畫面畫好才通知外層頁面，外層在這之前顯示封面圖
+  try{if(parent!==window)parent.postMessage({source:'iflocus-demo',type:'ready'},location.origin);}catch(e){}};
+const bad=()=>{on=false;icon();$('err').style.display='grid';};
+const p1=Promise.all([...FIRST.map(load),font]).then(start);
+window.__ready=p1.then(()=>Promise.all(REST.map(n=>load(n).catch(e=>{if(NEED.includes(n))throw e;})))).then(()=>{all=true;if(want)go(want);else{paint();}music();});window.__ready.catch(bad);
+say(0);
+if(on){last=performance.now();raf=requestAnimationFrame(tick);}
+window.__omo={draw:t=>{T=t;on=false;draw(t);},END,STILL,SND,sfx,CUES};
+});
+</script>
+</body>
+</html>
