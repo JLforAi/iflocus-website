@@ -2176,3 +2176,60 @@ section > .section-inner > .flex-center > .btn-outline:hover,
   color: var(--white);
   border-color: var(--primary);
 }
+
+/* ===== 每週巡檢修正（2026-12-25）— 只附加，未改動既有規則 ===== */
+/* 導覽列「聯絡我們」：當頁與滑過時被 .nav-menu > li > a 的淡藍底蓋掉，恢復原設計的藍底白字 */
+.nav-menu > li > a.nav-contact-btn {
+  background: var(--primary);
+}
+.nav-menu > li > a.nav-contact-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* 案例錨點：停點避開 72px 固定導覽列 */
+.case-section[id] {
+  scroll-margin-top: 88px;
+}
+
+/* 手機長標題：keep-all 使長中文句不換行而被裁切，放不下時允許斷行 */
+@media (max-width: 768px) {
+  .page-hero.hero-scenic h1,
+  .page-hero.hero-scenic p,
+  .insight-article h1,
+  .insight-article h2 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 480px) {
+  .page-hero.hero-scenic.hero-integrated h1 {
+    font-size: min(26px, 6.6vw);
+  }
+}
+
+/* ===== 主選單加入「我們的 App 與社群」（2026-12-26）— 只附加，未改動既有規則 ===== */
+/* 平板寬度（769–1023px）多一項後選單放不下：只在這個區間縮小選單項目的間距與字級；手機（768px 以下）與一般電腦寬度不受影響 */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .nav-menu { gap: 0; }
+  .nav-menu > li > a { padding: 8px 6px; font-size: 13px; }
+  .nav-menu > li > a.nav-contact-btn { padding: 8px 12px !important; }
+}
+
+/* sports-marketing.html 流量轉變動畫海報：與動畫起始畫面同鏡頭（手機 4:5／桌機 16:9）；og:image 用 sports-traffic-demo-poster.jpg */
+.omo-demo-frame.sports-traffic-frame {
+  background-image: url("../images/sports-traffic-poster-mobile.webp");
+}
+@media (min-width: 769px) {
+  .omo-demo-frame.sports-traffic-frame {
+    background-image: url("../images/sports-traffic-poster-desktop.webp");
+  }
+}
+
+/* ailocus.html 場域數據的價值動畫海報（手機 4:5／桌機 16:9）；og:image 用 ailocus-value-demo-poster.jpg */
+.omo-demo-frame.ailocus-value-frame {
+  background-image: url("../images/ailocus-value-poster-mobile.webp");
+}
+@media (min-width: 769px) {
+  .omo-demo-frame.ailocus-value-frame {
+    background-image: url("../images/ailocus-value-poster-desktop.webp");
+  }
+}

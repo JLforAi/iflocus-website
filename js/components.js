@@ -44,16 +44,10 @@ const HEADER_HTML = `
             <li><a href="case-studies.html">案例分享</a></li>
           </ul>
         </li>
-        <li class="has-dropdown">
-          <a href="branddrop.html">BrandDrop ▾</a>
-          <ul class="dropdown-menu">
-            <li><a href="branddrop.html">介紹</a></li>
-            <li><a href="branddrop-start.html">開始旅程</a></li>
-          </ul>
-        </li>
         <li><a href="ijj.html">iJJ<span class="ijj-nav-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:5px;vertical-align:middle;background:linear-gradient(135deg,var(--logo-orange),var(--logo-purple))"></span></a></li>
         <li><a href="insights.html">觀點</a></li>
         <li><a href="about_us.html">關於我們</a></li>
+        <li><a href="our-apps.html">我們的 App 與社群</a></li>
         <li><a href="news.html">最新消息</a></li>
         <li><a href="contact_us.html" class="nav-contact-btn">聯絡我們</a></li>
       </ul>
@@ -81,6 +75,7 @@ const FOOTER_HTML = `
         <li><a href="locus_ps.html">LocusPS 企業版</a></li>
         <li><a href="app_partners.html">加入APP聯播網</a></li>
         <li><a href="branddrop.html">BrandDrop</a></li>
+        <li><a href="our-apps.html">我們的 App 與社群</a></li>
       </ul>
     </div>
     <div class="footer-col">

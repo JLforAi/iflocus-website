@@ -25,7 +25,12 @@
     /* 修正 site-header 重疊:停掉 bd-page 自有 sticky nav, 並 push 內容下移 */
     .bd-page { padding-top: 72px; }
     .bd-page > nav { position: static !important; }
-    @media (max-width: 768px) { .bd-page { padding-top: 60px; } }
+    @media (max-width: 768px) {
+      .bd-page { padding-top: 60px; }
+      .bd-page > nav { gap: 12px; }
+      .bd-page .nav-logo { font-size: 34px !important; }
+      .bd-page .nav-cta { white-space: nowrap; padding: 10px 18px; }
+    }
   </style>
 </head>
 <body>
